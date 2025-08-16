@@ -1,0 +1,79 @@
+erDiagram
+    USUARIOS {
+        int id PK
+        varchar username
+        varchar password
+        varchar email
+        varchar nombre
+        enum rol
+        timestamp fecha_creacion
+        boolean activo
+    }
+    
+    CATEGORIAS {
+        int id PK
+        varchar nombre
+        text descripcion
+        boolean activo
+        timestamp fecha_creacion
+    }
+    
+    PRODUCTOS {
+        int id PK
+        varchar nombre
+        text descripcion
+        decimal precio_unitario
+        decimal iva
+        decimal precio_con_iva
+        decimal peso
+        varchar talla
+        varchar foto
+        int stock
+        int categoria_id FK
+        boolean activo
+        timestamp fecha_creacion
+    }
+    
+    CARRITOS {
+        int id PK
+        int usuario_id FK
+        timestamp fecha_creacion
+        boolean activo
+    }
+    
+    CARRITO_ITEMS {
+        int id PK
+        int carrito_id FK
+        int producto_id FK
+        int cantidad
+        decimal precio_unitario
+        decimal subtotal
+        timestamp fecha_agregado
+    }
+    
+    PEDIDOS {
+        int id PK
+        int usuario_id FK
+        decimal total
+        decimal iva_total
+        enum estado
+        timestamp fecha_pedido
+    }
+    
+    PEDIDO_DETALLES {
+        int id PK
+        int pedido_id FK
+        int producto_id FK
+        int cantidad
+        decimal precio_unitario
+        decimal iva
+        decimal subtotal
+    }
+    
+    USUARIOS ||--o{ CARRITOS : "tiene"
+    USUARIOS ||--o{ PEDIDOS : "realiza"
+    CATEGORIAS ||--o{ PRODUCTOS : "contiene"
+    CARRITOS ||--o{ CARRITO_ITEMS : "incluye"
+    PRODUCTOS ||--o{ CARRITO_ITEMS : "está en"
+    PRODUCTOS ||--o{ PEDIDO_DETALLES : "incluido en"
+    PEDIDOS ||--o{ PEDIDO_DETALLES : "contiene"
